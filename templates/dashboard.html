@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | FitTrack{% endblock %}
+{% block content %}
+<div class="navbar">
+    <a href="{{ url_for('dashboard') }}" class="nav-link active">
+        🏠 Dashboard
+    </a>
+
+    <a href="{{ url_for('history') }}" class="nav-link">
+        📊 History
+    </a>
+</div>
+<div class="container">
+  <div class="welcome">
+    <div><h1>Good day, {{ session.get('user_name') }}! 👋</h1><div class="muted">Here is your fitness summary for {{ today }}.</div></div>
+    <a class="btn" href="{{ url_for('add_activity') }}">＋ Add Activity</a>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="stat-label">🔥 Calories burned</div><div class="stat-value">{{ totals['calories'] }}</div><div class="stat-unit">kcal today</div></div>
+    <div class="card"><div class="stat-label">👟 Steps</div><div class="stat-value">{{ "{:,}".format(totals['steps']) }}</div><div class="stat-unit">steps today</div></div>
+    <div class="card"><div class="stat-label">⏱ Active time</div><div class="stat-value">{{ totals['minutes'] }}</div><div class="stat-unit">minutes today</div></div>
+    <div class="card"><div class="stat-label">💪 Workouts</div><div class="stat-value">{{ totals['workouts'] }}</div><div class="stat-unit">activities today</div></div>
+  </div>
+  <div class="two-col">
+    <section>
+      <h2 class="section-title">Today's goal progress</h2>
+      <div class="card">
+        {% set items = [('Steps', totals['steps'], goal['daily_steps'], 'steps'), ('Calories', totals['calories'], goal['daily_calories'], 'kcal'), ('Active minutes', totals['minutes'], goal['daily_minutes'], 'min')] %}
+        {% for label, value, target, unit in items %}
+          {% set pct = [((value / target * 100) | int), 100] | min %}
+          <div class="progress-row">
+            <div class="progress-head"><strong>{{ label }}</strong><span>{{ value }} / {{ target }} {{ unit }}</span></div>
+            <div class="track"><div class="fill" style="width:{{ pct }}%"></div></div>
+          </div>
+        {% endfor %}
+        <a class="btn secondary" href="{{ url_for('goals') }}">Edit my goals</a>
+      </div>
+    </section>
+    <section>
+      <h2 class="section-title">Recent activities</h2>
+      <div class="card">
+        {% if recent %}
+          {% for activity in recent %}
+            <div style="display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)">
+              <div><strong>{{ activity['activity_type'] }}</strong><div class="muted" style="font-size:13px">{{ activity['activity_date'] }} · {{ activity['duration'] }} min</div></div>
+              <span class="tag">{{ activity['calories'] }} kcal</span>
+            </div>
+          {% endfor %}
+          <p><a href="{{ url_for('history') }}" style="color:var(--primary);font-weight:700">View all history →</a></p>
+        {% else %}
+          <div class="empty">No activities yet. Add your first activity!</div>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+</div>
+<div class="card">
+    <h2>Live Step Tracking</h2>
+
+    <video id="camera"
+           autoplay
+           playsinline
+           muted
+           width="320">
+    </video>
+
+    <h3>Steps: <span id="liveSteps">0</span></h3>
+
+    <button id="startTracking">
+        Start Tracking
+    </button>
+    <button id="stop Tracking"disabled>
+      Stop Tracking
+    </button>
+
+    <p id="trackingStatus">Not started</p>
+</div>
+<!-- MediaPipe Pose Detection -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js"></script>
+
+<!-- Step Tracker -->
+<script src="{{ url_for('static', filename='step-tracker.js') }}"></script>
+
+{% endblock %}

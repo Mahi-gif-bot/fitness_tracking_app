@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Activity History | FitTrack{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>My Activity History</h1>
+
+    {% if activities %}
+        {% for activity in activities %}
+            <div class="card">
+                <h3>{{ activity['activity_type'] }}</h3>
+                <p>Duration: {{ activity['duration'] }} minutes</p>
+                <p>Calories: {{ activity['calories'] }} kcal</p>
+                <p>Steps: {{ activity['steps'] }}</p>
+                <p>Date: {{ activity['activity_date'] }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No activities recorded yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

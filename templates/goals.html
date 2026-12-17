@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}My Goals | FitTrack{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="card form-card">
+    <h1>🎯 My daily goals</h1>
+    <p class="muted">Choose realistic targets and build consistency.</p>
+    <form method="POST">
+      <div class="field"><label>Daily steps goal</label><input type="number" name="daily_steps" min="1" value="{{ goal['daily_steps'] }}" required></div>
+      <div class="field"><label>Daily calories goal (kcal)</label><input type="number" name="daily_calories" min="1" value="{{ goal['daily_calories'] }}" required></div>
+      <div class="field"><label>Daily active minutes goal</label><input type="number" name="daily_minutes" min="1" value="{{ goal['daily_minutes'] }}" required></div>
+      <button class="btn" type="submit">Save goals</button>
+      <a class="btn secondary" href="{{ url_for('dashboard') }}">Back to dashboard</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

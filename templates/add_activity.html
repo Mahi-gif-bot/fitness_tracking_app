@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Add Activity | FitTrack{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="card form-card">
+    <h1>＋ Add an activity</h1>
+    <p class="muted">Record a workout or movement from your day.</p>
+    <form method="POST">
+      <div class="field"><label>Activity type</label>
+        <select name="activity_type" required>
+          <option value="">Choose activity</option>
+          {% for item in ['Walking','Running','Cycling','Workout','Yoga','Swimming','Other'] %}<option value="{{ item }}">{{ item }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>Duration (minutes)</label><input type="number" name="duration" min="1" required placeholder="30"></div>
+        <div class="field"><label>Calories burned (kcal)</label><input type="number" name="calories" min="0" required placeholder="150"></div>
+        <div class="field"><label>Steps</label><input type="number" name="steps" min="0" value="0"></div>
+        <div class="field"><label>Date</label><input type="date" name="activity_date" value="{{ today }}" required></div>
+      </div>
+      <div class="field"><label>Notes (optional)</label><textarea name="notes" rows="3" placeholder="How did it go?"></textarea></div>
+      <button class="btn" type="submit">Save activity</button>
+      <a class="btn secondary" href="{{ url_for('dashboard') }}">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}
